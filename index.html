@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THREAD & CO. | Men's & Kids Fashion</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+
+:root {
+  --cream: #f5f2eb;
+  --white: #fffefa;
+  --black: #242720;
+  --olive: #777c60;
+  --muted: #85857c;
+  --line: #e6e2d9;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--white);
+  color: var(--black);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.announcement {
+  background: var(--black);
+  color: white;
+  text-align: center;
+  padding: 10px;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+header {
+  background: var(--cream);
+  padding: 20px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.logo span {
+  color: var(--olive);
+}
+
+nav {
+  display: flex;
+  gap: 28px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--black);
+  font-size: 13px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: var(--olive);
+}
+
+header button {
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  color: var(--black);
+}
+
+.menu-btn {
+  display: none;
+}
+
+.hero {
+  background: var(--cream);
+  min-height: 560px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  padding: 55px 8%;
+  gap: 40px;
+}
+
+.eyebrow {
+  color: var(--olive);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(43px, 5vw, 70px);
+  line-height: 1.1;
+  margin: 22px 0;
+}
+
+.hero h1 span {
+  color: var(--olive);
+}
+
+.hero p {
+  color: #68685f;
+  max-width: 410px;
+  line-height: 1.8;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+.primary-btn {
+  display: inline-block;
+  background: var(--black);
+  color: white;
+  border: none;
+  padding: 15px 27px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: .3s;
+}
+
+.primary-btn:hover {
+  background: var(--olive);
+  transform: translateY(-2px);
+}
+
+.hero-image {
+  height: 450px;
+  overflow: hidden;
+  border-radius: 3px;
+}
+
+.hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .5s;
+}
+
+.hero-image img:hover {
+  transform: scale(1.04);
+}
+
+.section {
+  padding: 80px 8%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  margin-top: 12px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+}
+
+.category-card {
+  position: relative;
+  height: 350px;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--cream);
+}
+
+.category-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .5s;
+}
+
+.category-card:hover img {
+  transform: scale(1.06);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    transparent 40%,
+    rgba(0,0,0,.7)
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 30px;
+  color: white;
+}
+
+.overlay h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+}
+
+.overlay p {
+  font-size: 12px;
+  margin: 8px 0 15px;
+}
+
+.overlay button {
+  background: white;
+  border: none;
+  width: fit-content;
+  padding: 12px 18px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.products-section {
+  background: var(--cream);
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.filter-btn {
+  padding: 11px 20px;
+  border: 1px solid #d9d5ca;
+  background: transparent;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  transition: .3s;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--black);
+  color: white;
+  border-color: var(--black);
+}
+
+.search-box {
+  display: block;
+  width: min(350px, 100%);
+  margin: 0 auto 35px;
+  border: 1px solid #d9d5ca;
+  background: white;
+  padding: 13px 17px;
+  outline: none;
+  font-size: 13px;
+}
+
+.search-box:focus {
+  border-color: var(--olive);
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px 18px;
+}
+
+.product-card {
+  background: var(--white);
+  overflow: hidden;
+  transition: .3s;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px #0000000d;
+}
+
+.product-image {
+  position: relative;
+  height: 280px;
+  overflow: hidden;
+  background: #eae7df;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .4s;
+}
+
+.product-card:hover .product-image img {
+  transform: scale(1.05);
+}
+
+.product-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: white;
+  padding: 6px 10px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .5px;
+}
+
+.product-info {
+  padding: 15px;
+}
+
+.product-info .category {
+  color: var(--muted);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.product-info h3 {
+  font-size: 14px;
+  margin: 8px 0;
+}
+
+.price {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.old-price {
+  color: #aaa;
+  text-decoration: line-through;
+  font-size: 11px;
+  margin-left: 5px;
+}
+
+.sizes {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 9px;
+}
+
+.add-btn {
+  width: 100%;
+  margin-top: 13px;
+  padding: 12px;
+  background: transparent;
+  border: 1px solid var(--black);
+  color: var(--black);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.add-btn:hover {
+  background: var(--black);
+  color: white;
+}
+
+.empty {
+  text-align: center;
+  grid-column: 1 / -1;
+  padding: 40px;
+  color: var(--muted);
+}
+
+.banner {
+  background: var(--black);
+  color: white;
+  padding: 75px 8%;
+  text-align: center;
+}
+
+.banner .eyebrow {
+  color: #c1c4a7;
+}
+
+.banner h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 4vw, 48px);
+  margin: 18px 0;
+}
+
+.banner p {
+  color: #c4c4b9;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.banner .primary-btn {
+  background: var(--cream);
+  color: var(--black);
+}
+
+.banner .primary-btn:hover {
+  background: var(--olive);
+  color: white;
+}
+
+footer {
+  background: var(--cream);
+  padding: 55px 8% 25px;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 40px;
+  padding-bottom: 40px;
+}
+
+.footer-content h3 {
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.footer-content p,
+.footer-content a {
+  color: #77776f;
+  font-size: 12px;
+  line-height: 2.2;
+  text-decoration: none;
+  display: block;
+}
+
+.footer-content a:hover {
+  color: var(--olive);
+}
+
+.copyright {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+.whatsapp {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 30;
+  background: #25D366;
+  color: white;
+  text-decoration: none;
+  padding: 15px 19px;
+  border-radius: 40px;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 4px 15px #0002;
+}
+
+@media(max-width: 900px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-image {
+    height: 370px;
+  }
+}
+
+@media(max-width: 600px) {
+  header {
+    padding: 17px 5%;
+  }
+
+  .logo {
+    font-size: 21px;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--cream);
+    padding: 20px;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  .menu-btn {
+    display: inline-block;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 40px 6%;
+    gap: 25px;
+  }
+
+  .hero h1 {
+    font-size: 43px;
+  }
+
+  .hero-image {
+    height: 330px;
+  }
+
+  .section {
+    padding: 55px 5%;
+  }
+
+  .section-heading h2 {
+    font-size: 30px;
+  }
+
+  .categories {
+    gap: 12px;
+  }
+
+  .category-card {
+    height: 235px;
+  }
+
+  .overlay {
+    padding: 13px;
+  }
+
+  .overlay h3 {
+    font-size: 23px;
+  }
+
+  .overlay p {
+    font-size: 10px;
+  }
+
+  .product-grid {
+    gap: 12px;
+  }
+
+  .product-image {
+    height: 205px;
+  }
+
+  .product-info {
+    padding: 10px;
+  }
+
+  .product-info h3 {
+    font-size: 12px;
+  }
+
+  .price {
+    font-size: 13px;
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-content > div:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="announcement">
+EVERYDAY STYLE • COMFORT • VALUE
+</div>
+
+<header>
+  <div class="logo">THREAD<span>&</span>CO.</div>
+
+  <nav id="nav">
+    <a href="#home">HOME</a>
+    <a href="#categories">COLLECTIONS</a>
+    <a href="#shop">SHOP</a>
+    <a href="#about">ABOUT</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
+
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  <button onclick="orderCart()">🛍 <span id="cartCount">0</span></button>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-text">
+    <p class="eyebrow">STYLE FOR EVERY GENERATION</p>
+    <h1>Wear your style.<br>Live <span>your way.</span></h1>
+    <p>Discover comfortable and stylish fashion for men and boys. From everyday essentials to the latest trends.</p>
+    <a href="#shop" class="primary-btn">EXPLORE COLLECTION →</a>
+  </div>
+
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=900" alt="Fashion">
+  </div>
+</section>
+
+<section class="section" id="categories">
+  <div class="section-heading">
+    <p class="eyebrow">FIND YOUR STYLE</p>
+    <h2>Shop by Collection</h2>
+    <p>Good looks for every age and every occasion.</p>
+  </div>
+
+  <div class="categories">
+    <div class="category-card" onclick="filterProducts('Men')">
+      <img src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?w=800" alt="Men">
+      <div class="overlay">
+        <h3>For Men</h3>
+        <p>Everyday essentials. Effortless style.</p>
+        <button>SHOP MEN →</button>
+      </div>
+    </div>
+
+    <div class="category-card" onclick="filterProducts('Kids')">
+      <img src="https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=800" alt="Boys">
+      <div class="overlay">
+        <h3>For Boys</h3>
+        <p>Little ones, big style.</p>
+        <button>SHOP KIDS →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section products-section" id="shop">
+  <div class="section-heading">
+    <p class="eyebrow">THE LATEST EDIT</p>
+    <h2>Explore Our Collection</h2>
+    <p>Find something that feels like you.</p>
+  </div>
+
+  <input id="search" class="search-box" type="search"
+  placeholder="Search products..." oninput="renderProducts()">
+
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterProducts('All',this)">ALL</button>
+    <button class="filter-btn" onclick="filterProducts('Men',this)">MEN</button>
+    <button class="filter-btn" onclick="filterProducts('Kids',this)">BOYS</button>
+    <button class="filter-btn" onclick="filterProducts('T-Shirts',this)">T-SHIRTS</button>
+    <button class="filter-btn" onclick="filterProducts('Shirts',this)">SHIRTS</button>
+    <button class="filter-btn" onclick="filterProducts('Jeans',this)">JEANS</button>
+  </div>
+
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<section class="banner" id="about">
+  <p class="eyebrow">MORE THAN JUST CLOTHES</p>
+  <h2>Good Style. Good Comfort.<br>Good Value.</h2>
+  <p>Fashion should feel good, look good and fit your everyday life.</p>
+  <a href="#shop" class="primary-btn">DISCOVER MORE →</a>
+</section>
+
+<footer id="contact">
+  <div class="footer-content">
+    <div>
+      <div class="logo">THREAD<span>&</span>CO.</div>
+      <p>Everyday fashion for men and boys.</p>
+    </div>
+
+    <div>
+      <h3>QUICK LINKS</h3>
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+    </div>
+
+    <div>
+      <h3>CONTACT</h3>
+      <p>Visit our store</p>
+      <a id="footerWhatsApp" href="#">WhatsApp Us</a>
+    </div>
+  </div>
+  <p class="copyright">© 2026 THREAD & CO. All rights reserved.</p>
+</footer>
+
+<a href="#" class="whatsapp" id="whatsappButton">✆ WhatsApp Us</a>
+
+<script>
+
+// ======================================
+// YOUR STORE WHATSAPP NUMBER
+// ======================================
+
+// Replace with your 10-digit Indian mobile number
+// Example: 919876543210
+
+const WHATSAPP_NUMBER = "917317802838";
+
+
+// ======================================
+// YOUR PRODUCTS
+// Edit product names, prices and images
+// ======================================
+
+const products = [{
+name: "Men's Premium Cotton Shirt",
+category: "Shirts",
+audience: "Men",
+price: 899,
+oldPrice: 1200,
+sizes: "M, L, XL, XXL",
+tag: "NEW",
+image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600"
+},
+
+{
+name: "Classic Everyday T-Shirt",
+category: "T-Shirts",
+audience: "Men",
+price: 499,
+oldPrice: 699,
+sizes: "S, M, L, XL",
+tag: "BESTSELLER",
+image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&q=85"
+},
+
+{
+name: "Casual Oversized Tee",
+category: "T-Shirts",
+audience: "Men",
+price: 599,
+oldPrice: 799,
+sizes: "S, M, L, XL",
+tag: "TRENDING",
+image: "https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=600&q=85"
+},
+
+{
+name: "Smart Casual Shirt",
+category: "Shirts",
+audience: "Men",
+price: 899,
+oldPrice: 1099,
+sizes: "M, L, XL, XXL",
+tag: "NEW",
+image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=600&q=85"
+},
+
+{
+name: "Classic Denim Jeans",
+category: "Jeans",
+audience: "Men",
+price: 1199,
+oldPrice: 1499,
+sizes: "28, 30, 32, 34, 36",
+tag: "POPULAR",
+image: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=600&q=85"
+},
+
+{
+name: "Boys Casual T-Shirt",
+category: "T-Shirts",
+audience: "Kids",
+price: 299,
+oldPrice: 399,
+sizes: "2-4Y, 5-7Y, 8-10Y",
+tag: "NEW",
+image: "https://images.unsplash.com/photo-1503919005314-30d93d07d823?w=600&q=85"
+},
+
+{
+name: "Boys Casual Shirt",
+category: "Shirts",
+audience: "Kids",
+price: 449,
+oldPrice: 599,
+sizes: "2-4Y, 5-7Y, 8-10Y",
+tag: "POPULAR",
+image: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=600&q=85"
+},
+
+{
+name: "Boys Denim Jeans",
+category: "Jeans",
+audience: "Kids",
+price: 699,
+oldPrice: 899,
+sizes: "2-4Y, 5-7Y, 8-10Y",
+tag: "TRENDING",
+image: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?w=600&q=85"
+},
+
+{
+name: "Men's Casual Outfit",
+category: "Shirts",
+audience: "Men",
+price: 999,
+oldPrice: 1299,
+sizes: "M, L, XL, XXL",
+tag: "NEW",
+image: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600&q=85"
+}
+
+];
+
+
+// ======================================
+// SHOPPING FUNCTIONALITY
+// ======================================
+
+let activeFilter = "All";
+let cart = [];
+
+function formatPrice(price) {
+  return "₹" + price.toLocaleString("en-IN");
+}
+
+
+// ======================================
+// DISPLAY PRODUCTS
+// ======================================
+
+function renderProducts() {
+
+  const grid = document.getElementById("productGrid");
+
+  const search = document
+    .getElementById("search")
+    .value.toLowerCase();
+
+  const filtered = products.filter(product => {
+
+    const matchesSearch =
+      product.name.toLowerCase().includes(search) ||
+      product.category.toLowerCase().includes(search) ||
+      product.audience.toLowerCase().includes(search);
+
+    const matchesFilter =
+      activeFilter === "All" ||
+      product.audience === activeFilter ||
+      product.category === activeFilter;
+
+    return matchesSearch && matchesFilter;
+
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML =
+      '<div class="empty">No products found. Try another search.</div>';
+    return;
+  }
+
+  grid.innerHTML = filtered.map(product => `
+
+    <div class="product-card">
+
+      <div class="product-image">
+
+        <img
+          src="${product.image}"
+          alt="${product.name}"
+          loading="lazy"
+        >
+
+        <span class="product-tag">
+          ${product.tag}
+        </span>
+
+      </div>
+
+      <div class="product-info">
+
+        <div class="category">
+          ${product.audience} / ${product.category}
+        </div>
+
+        <h3>${product.name}</h3>
+
+        <div>
+          <span class="price">
+            ${formatPrice(product.price)}
+          </span>
+
+          <span class="old-price">
+            ${formatPrice(product.oldPrice)}
+          </span>
+        </div>
+
+        <div class="sizes">
+          Sizes: ${product.sizes}
+        </div>
+
+        <button
+          class="add-btn"
+          onclick="addToCart('${product.name}')"
+        >
+          ADD TO BAG +
+        </button>
+
+      </div>
+
+    </div>
+
+  `).join("");
+
+}
+
+
+// ======================================
+// PRODUCT FILTERS
+// ======================================
+
+function filterProducts(filter, button) {
+
+  activeFilter = filter;
+
+  document
+    .querySelectorAll(".filter-btn")
+    .forEach(btn => {
+      btn.classList.remove("active");
+    });
+
+  if (button) {
+
+    button.classList.add("active");
+
+  } else {
+
+    const matchingButton = [
+      ...document.querySelectorAll(".filter-btn")
+    ].find(btn =>
+      btn.textContent.trim().toLowerCase() ===
+      (filter === "Kids" ? "boys" : filter.toLowerCase())
+    );
+
+    if (matchingButton) {
+      matchingButton.classList.add("active");
+    }
+
+  }
+
+  document
+    .getElementById("shop")
+    .scrollIntoView({ behavior: "smooth" });
+
+  renderProducts();
+
+}
+
+
+// ======================================
+// ADD TO BAG
+// ======================================
+
+function addToCart(name) {
+
+  const product = products.find(p => p.name === name);
+
+  if (!product) return;
+
+  cart.push(product);
+
+  document.getElementById("cartCount").textContent =
+    cart.length;
+
+  alert(name + " added to your bag!");
+
+}
+
+
+// ======================================
+// WHATSAPP ORDERING
+// ======================================
+
+function openWhatsApp(message) {
+
+  if (!/^91\d{10}$/.test(WHATSAPP_NUMBER)) {
+
+    alert(
+      "Please add your correct WhatsApp number in the code first."
+    );
+
+    return;
+  }
+
+  const url =
+    "https://wa.me/" +
+    WHATSAPP_NUMBER +
+    "?text=" +
+    encodeURIComponent(message);
+
+  window.open(url, "_blank");
+
+}
+
+
+// ======================================
+// PLACE ORDER
+// ======================================
+
+function orderCart() {
+
+  if (cart.length === 0) {
+
+    alert(
+      "Your shopping bag is empty. Add products first!"
+    );
+
+    return;
+  }
+
+  const message =
+    "Hello! I would like to order:\n\n" +
+
+    cart.map((product, index) =>
+      (index + 1) +
+      ". " +
+      product.name +
+      " - " +
+      formatPrice(product.price)
+    ).join("\n") +
+
+    "\n\nTotal: " +
+
+    formatPrice(
+      cart.reduce((sum, product) =>
+        sum + product.price, 0
+      )
+    ) +
+
+    "\n\nPlease share availability and ordering details.";
+
+  openWhatsApp(message);
+
+}
+
+
+// ======================================
+// WHATSAPP BUTTONS
+// ======================================
+
+document
+  .getElementById("whatsappButton")
+  .onclick = function(event) {
+
+    event.preventDefault();
+
+    openWhatsApp(
+      "Hello! I would like to know more about your clothing collection."
+    );
+
+  };
+
+
+document
+  .getElementById("footerWhatsApp")
+  .onclick = function(event) {
+
+    event.preventDefault();
+
+    openWhatsApp(
+      "Hello! I would like to know more about your store."
+    );
+
+  };
+
+
+// ======================================
+// MOBILE MENU
+// ======================================
+
+function toggleMenu() {
+
+  document
+    .getElementById("nav")
+    .classList.toggle("open");
+
+}
+
+
+// Close mobile menu after clicking navigation
+
+document
+  .querySelectorAll("nav a")
+  .forEach(link => {
+
+    link.addEventListener("click", () => {
+
+      document
+        .getElementById("nav")
+        .classList.remove("open");
+
+    });
+
+  });
+
+
+// ======================================
+// START WEBSITE
+// ======================================
+
+renderProducts();
+
+</script>
+
+</body>
+</html>
